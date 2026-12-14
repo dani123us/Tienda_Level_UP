@@ -14,6 +14,12 @@ Es una **aplicación de una sola página (SPA)** hecha con React que consume la 
 - El **backend** corriendo en `http://localhost:8080` (ver su README)
 - Google Chrome (lo usa Karma para ejecutar las pruebas)
 
+## Video del proyecto
+
+En la página **Nosotros** (`/nosotros`) hay un video de presentación de 3 minutos, con subtítulos en español,
+que recorre la tienda: catálogo, validaciones, compra, roles, panel de administración, Swagger y pruebas.
+Los archivos están en `public/video/`.
+
 ## Cómo ejecutarlo
 
 ```bash
