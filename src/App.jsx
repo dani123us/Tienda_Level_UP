@@ -10,6 +10,7 @@ import SubirAlInicio from './components/SubirAlInicio.jsx'
 import Inicio from './pages/Inicio.jsx'
 import Productos from './pages/Productos.jsx'
 import Nosotros from './pages/Nosotros.jsx'
+import Video from './pages/Video.jsx'
 import Blogs from './pages/Blogs.jsx'
 import Contacto from './pages/Contacto.jsx'
 import Login from './pages/Login.jsx'
@@ -127,6 +128,7 @@ function App() {
           <Route path="/" element={<Inicio {...catalogo} />} />
           <Route path="/productos" element={<Productos {...catalogo} />} />
           <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/video" element={<Video />} />
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/login" element={<Login onAviso={setAviso} />} />

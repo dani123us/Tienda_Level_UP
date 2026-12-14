@@ -6,6 +6,7 @@ const enlaces = [
   { ruta: '/', texto: 'Home' },
   { ruta: '/productos', texto: 'Productos' },
   { ruta: '/nosotros', texto: 'Nosotros' },
+  { ruta: '/video', texto: 'Video' },
   { ruta: '/blogs', texto: 'Blogs' },
   { ruta: '/contacto', texto: 'Contacto' },
 ]

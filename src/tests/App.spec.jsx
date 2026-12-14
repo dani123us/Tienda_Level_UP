@@ -28,6 +28,18 @@ describe('App', () => {
     localStorage.clear()
   })
 
+  it('la página Video muestra el reproductor con subtítulos y se llega desde el menú', async () => {
+    simularApi({ 'GET /productos': productos })
+    renderApp('/nosotros')
+
+    fireEvent.click(screen.getAllByRole('link', { name: 'Video' })[0])
+
+    expect(await screen.findByRole('heading', { name: 'VIDEO DEL PROYECTO' })).toBeTruthy()
+    const video = document.querySelector('video')
+    expect(video.querySelector('source').getAttribute('src')).toBe('/video/presentacion-level-up.mp4')
+    expect(video.querySelector('track').getAttribute('srclang')).toBe('es')
+  })
+
   it('carga el catálogo desde la API y guarda en el carrito solo {id, cantidad}', async () => {
     simularApi({ 'GET /productos': productos })
     renderApp('/productos')

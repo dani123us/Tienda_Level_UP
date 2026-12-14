@@ -1,4 +1,5 @@
 import { Container, Row, Col, Card } from 'react-bootstrap'
+import { Link } from 'react-router-dom'
 import { equipo } from '../data/equipo.js'
 
 function Nosotros() {
@@ -57,26 +58,9 @@ function Nosotros() {
         ))}
       </Row>
 
-      <section className="mt-5" aria-labelledby="titulo-video">
-        <h2 id="titulo-video" className="h4 texto-azul text-center mb-4">Video del Proyecto</h2>
-        <div className="panel seccion-borde p-3">
-          <div className="ratio ratio-16x9">
-            <video
-              controls
-              preload="metadata"
-              poster="/video/presentacion-poster.jpg"
-              aria-label="Video de presentación del proyecto Level-Up Gamer"
-            >
-              <source src="/video/presentacion-level-up.mp4" type="video/mp4" />
-              <track kind="captions" src="/video/presentacion-subtitulos.vtt" srcLang="es" label="Español" default />
-              Tu navegador no puede reproducir este video.
-            </video>
-          </div>
-          <p className="texto-suave small text-center mt-3 mb-0">
-            Recorrido por la tienda: catálogo, validaciones, compra, roles, panel de administración, Swagger y pruebas.
-          </p>
-        </div>
-      </section>
+      <div className="text-center mt-5">
+        <Link to="/video" className="btn btn-neon">Ver el video del proyecto</Link>
+      </div>
     </Container>
   )
 }

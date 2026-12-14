@@ -16,7 +16,7 @@ Es una **aplicación de una sola página (SPA)** hecha con React que consume la 
 
 ## Video del proyecto
 
-En la página **Nosotros** (`/nosotros`) hay un video de presentación de 3 minutos, con subtítulos en español,
+En la página **Video** (`/video`, en el menú principal) hay un video de presentación de 3 minutos, con subtítulos en español,
 que recorre la tienda: catálogo, validaciones, compra, roles, panel de administración, Swagger y pruebas.
 Los archivos están en `public/video/`.
 
@@ -130,7 +130,7 @@ docs/
 
 ## Pruebas y cobertura
 
-**102 pruebas** (Jasmine + Karma + React Testing Library). La API se simula con `spyOn(window, 'fetch')`.
+**103 pruebas** (Jasmine + Karma + React Testing Library). La API se simula con `spyOn(window, 'fetch')`.
 
 | Métrica | EP2 | EP3 |
 |---|---|---|
