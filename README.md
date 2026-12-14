@@ -27,6 +27,10 @@ npm run dev                     # http://localhost:5173
 
 Si el backend está en otra URL, copia `.env.example` como `.env` y cambia `VITE_API_URL`.
 
+> ⚠️ **Antes de levantar el backend**, configura una vez la variable `JWT_SECRETO` (ver la sección
+> *"Antes de iniciar"* del README del backend). Si no está, cada vez que se reinicia el backend
+> se cierran todas las sesiones y el frontend muestra "Tu sesión expiró".
+
 | Comando              | Qué hace                                                                     |
 |----------------------|------------------------------------------------------------------------------|
 | `npm run dev`        | Servidor de desarrollo con recarga automática                                |
