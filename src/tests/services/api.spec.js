@@ -3,6 +3,7 @@ import {
   authApi,
   boletasApi,
   ErrorApi,
+  cerrarSesionServidor,
   guardarTokens,
   limpiarTokens,
   obtenerAccessToken,
@@ -86,6 +87,38 @@ describe('Cliente de la API (api.js)', () => {
     expect(alExpirar).toHaveBeenCalled()
     expect(obtenerRefreshToken()).toBeNull()
     expect(obtenerAccessToken()).toBeNull()
+  })
+
+  it('si otra pestaña ya usó el refresh (401), reintenta una vez con el refresh nuevo de localStorage', async () => {
+    guardarTokens(tokens('vencido', 'refresh-viejo'))
+    const usados = []
+    simularApi({
+      'POST /auth/refresh': (cuerpo) => {
+        usados.push(cuerpo.refreshToken)
+        if (cuerpo.refreshToken === 'refresh-viejo') {
+          // Mientras tanto, la otra pestaña ya renovó y dejó su refresh en localStorage.
+          localStorage.setItem('refreshLevelUp', 'refresh-otra-pestana')
+          return [401, { mensaje: 'El refresh token ya fue usado' }]
+        }
+        return [200, tokens('acceso-nuevo', 'refresh-3')]
+      },
+    })
+
+    await authApi.refresh()
+
+    expect(usados).toEqual(['refresh-viejo', 'refresh-otra-pestana'])
+    expect(obtenerAccessToken()).toBe('acceso-nuevo')
+    expect(obtenerRefreshToken()).toBe('refresh-3')
+  })
+
+  it('al cerrar sesión avisa al backend para invalidar el refresh token', async () => {
+    guardarTokens(tokens('acceso-1', 'refresh-1'))
+    const recibido = []
+    simularApi({ 'POST /auth/logout': (cuerpo) => { recibido.push(cuerpo.refreshToken); return [204, null] } })
+
+    await cerrarSesionServidor()
+
+    expect(recibido).toEqual(['refresh-1'])
   })
 
   it('un error del backend se convierte en ErrorApi con estado, mensaje y campos', async () => {

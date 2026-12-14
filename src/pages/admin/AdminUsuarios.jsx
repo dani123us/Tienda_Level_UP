@@ -147,7 +147,7 @@ function AdminUsuarios({ onAviso = () => {} }) {
 
         <Row>
           <Col md={6}>
-            <CampoFormulario id="run" etiqueta="RUN * (sin puntos ni guion)" placeholder="Ej: 19011022K"
+            <CampoFormulario id="run" etiqueta="RUN * (sin puntos ni guion)" placeholder="Ej: 190110222"
               value={datos.run} error={errores.run} onChange={manejarCambio} />
           </Col>
           <Col md={6}>

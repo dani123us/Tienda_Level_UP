@@ -5,7 +5,7 @@ import { crearSesion, renderConRouter, escribir, usuarioCliente, esperarValor } 
 
 function llenarFormulario(cambios = {}) {
   const datos = {
-    'RUN * (sin puntos ni guion)': '211234567',
+    'RUN * (sin puntos ni guion)': '211234563',
     'NOMBRES *': 'Camila',
     'APELLIDOS *': 'Pérez',
     'CORREO *': 'camila@gmail.com',
@@ -49,7 +49,7 @@ describe('Página Registro', () => {
 
     await esperarValor(() => screen.getByTestId('ubicacion').textContent, '/')
     expect(sesion.registrar).toHaveBeenCalledWith(
-      jasmine.objectContaining({ run: '211234567', correo: 'camila@gmail.com', region: 'Región Metropolitana' }),
+      jasmine.objectContaining({ run: '211234563', correo: 'camila@gmail.com', region: 'Región Metropolitana' }),
     )
     expect(sesion.registrar.calls.mostRecent().args[0].confirmPassword).toBeUndefined()
   })
@@ -68,7 +68,7 @@ describe('Página Registro', () => {
 
   it('si el RUN ya existe (409) lo marca en el campo RUN', async () => {
     const sesion = crearSesion()
-    sesion.registrar.and.rejectWith(new ErrorApi(409, 'El RUN 211234567 ya está registrado'))
+    sesion.registrar.and.rejectWith(new ErrorApi(409, 'El RUN 211234563 ya está registrado'))
     renderConRouter(<Registro />, { sesion })
 
     llenarFormulario()

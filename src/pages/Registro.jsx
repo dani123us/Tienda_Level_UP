@@ -80,7 +80,7 @@ function Registro({ onAviso = () => {} }) {
           <CampoFormulario
             id="run"
             etiqueta="RUN * (sin puntos ni guion)"
-            placeholder="Ej: 19011022K"
+            placeholder="Ej: 190110222"
             value={datos.run}
             error={errores.run}
             onChange={manejarCambio}

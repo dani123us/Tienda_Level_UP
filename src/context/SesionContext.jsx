@@ -66,6 +66,8 @@ export function SesionProvider({ children }) {
   }, [])
 
   const cerrarSesion = useCallback(() => {
+    // Primero se invalida el refresh en el backend (la petición ya lleva el token) y luego se borra aquí.
+    authApi.logout()
     limpiarTokens()
     setUsuario(null)
   }, [])

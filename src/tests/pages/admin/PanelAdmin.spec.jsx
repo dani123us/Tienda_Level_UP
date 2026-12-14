@@ -29,7 +29,7 @@ describe('AdminUsuarios', () => {
     expect(await screen.findByText('camila@gmail.com')).toBeTruthy()
     expect(screen.getByLabelText('Eliminar admin@duoc.cl').disabled).toBeTrue() // no puede eliminarse a sí mismo
 
-    escribir(screen.getByLabelText('RUN * (sin puntos ni guion)'), '98765432')
+    escribir(screen.getByLabelText('RUN * (sin puntos ni guion)'), '98765433')
     fireEvent.change(screen.getByLabelText('Tipo de usuario *'), { target: { value: 'Vendedor' } })
     escribir(screen.getByLabelText('Nombres *'), 'Nuevo')
     escribir(screen.getByLabelText('Apellidos *'), 'Vendedor')

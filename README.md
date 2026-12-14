@@ -58,7 +58,10 @@ Si el backend está en otra URL, copia `.env.example` como `.env` y cambia `VITE
 ### Sesión segura y persistente
 
 - El **token de acceso** (15 min) se guarda **solo en memoria**: no queda expuesto en el almacenamiento.
-- El **refresh token** (7 días) se guarda en `localStorage` (`refreshLevelUp`).
+- El **refresh token** (7 días) se guarda en `localStorage` (`refreshLevelUp`). En el backend es de **un solo uso**:
+  cada renovación entrega uno nuevo y el anterior deja de servir. Si otra pestaña ya lo usó, se reintenta una vez
+  con el refresh nuevo que esa pestaña dejó en `localStorage`.
+- **Cerrar sesión** llama a `/auth/logout`, que invalida el refresh token en el backend.
 - **Al recargar la página**, si hay refresh token se pide un par nuevo y luego `/auth/me`: la sesión se restaura sola.
   Mientras tanto las rutas protegidas muestran un spinner (no saltan al login).
 - La renovación también se **programa automáticamente** 1 minuto antes de que venza el token.
@@ -117,7 +120,7 @@ docs/
 
 ## Pruebas y cobertura
 
-**99 pruebas** (Jasmine + Karma + React Testing Library). La API se simula con `spyOn(window, 'fetch')`.
+**102 pruebas** (Jasmine + Karma + React Testing Library). La API se simula con `spyOn(window, 'fetch')`.
 
 | Métrica | EP2 | EP3 |
 |---|---|---|

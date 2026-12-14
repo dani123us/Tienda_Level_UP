@@ -1,4 +1,6 @@
 import {
+  calcularDigitoRun,
+  validarRun,
   validarCorreo,
   validarRegistro,
   esMayorDeEdad,
@@ -11,6 +13,17 @@ import {
 } from '../../utils/validaciones.js'
 
 describe('Validaciones de formularios', () => {
+  it('valida el RUN con su dígito verificador (módulo 11)', () => {
+    expect(validarRun('190110222')).toBeTrue()
+    expect(validarRun('123456785')).toBeTrue()
+    expect(validarRun('10000013k')).toBeTrue()
+    expect(calcularDigitoRun('10000004')).toBe('0')
+    expect(validarRun('123456780')).toBeFalse() // dígito incorrecto
+    expect(validarRun('11111111K')).toBeFalse()
+    expect(validarRun('12.345.678-5')).toBeFalse() // con puntos y guion
+    expect(validarRun('1234')).toBeFalse()
+  })
+
   it('solo acepta correos @duoc.cl, @profesor.duoc.cl y @gmail.com', () => {
     expect(validarCorreo('alumno@duoc.cl')).toBeTrue()
     expect(validarCorreo('gamer@gmail.com')).toBeTrue()
@@ -83,9 +96,9 @@ describe('Validaciones de formularios', () => {
   })
 
   describe('panel', () => {
-    const usuarios = [{ id: 1, run: '19011022K', correo: 'admin@duoc.cl' }]
+    const usuarios = [{ id: 1, run: '190110222', correo: 'admin@duoc.cl' }]
     const usuario = {
-      run: '19011022K', rol: 'Administrador', nombre: 'Admin', apellidos: 'Level-Up', correo: 'admin@duoc.cl',
+      run: '190110222', rol: 'Administrador', nombre: 'Admin', apellidos: 'Level-Up', correo: 'admin@duoc.cl',
       password: '', region: 'RM', comuna: 'Santiago', direccion: 'Calle 1',
     }
 

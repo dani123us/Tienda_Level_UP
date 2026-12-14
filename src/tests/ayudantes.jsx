@@ -75,7 +75,7 @@ export const crearProducto = (cambios = {}) => ({
 
 export const usuarioAdmin = {
   id: 1,
-  run: '19011022K',
+  run: '190110222',
   nombre: 'Admin',
   apellidos: 'Level-Up',
   correo: 'admin@duoc.cl',
@@ -87,12 +87,12 @@ export const usuarioAdmin = {
   telefono: '',
 }
 
-export const usuarioVendedor = { ...usuarioAdmin, id: 2, run: '187654321', nombre: 'Valentina', correo: 'vendedor@duoc.cl', rol: 'Vendedor' }
+export const usuarioVendedor = { ...usuarioAdmin, id: 2, run: '187654327', nombre: 'Valentina', correo: 'vendedor@duoc.cl', rol: 'Vendedor' }
 
 export const usuarioCliente = {
   ...usuarioAdmin,
   id: 3,
-  run: '211234567',
+  run: '211234563',
   nombre: 'Camila',
   apellidos: 'Pérez',
   correo: 'camila@gmail.com',

@@ -76,7 +76,18 @@ export function renovarTokens() {
   const refreshToken = obtenerRefreshToken()
   if (!refreshToken) return Promise.reject(new ErrorApi(401, 'No hay una sesión guardada.'))
 
-  renovacionEnCurso = peticion('/auth/refresh', {
+  renovacionEnCurso = pedirParNuevo(refreshToken, true).finally(() => {
+    renovacionEnCurso = null
+  })
+  return renovacionEnCurso
+}
+
+/**
+ * Cada refresh token sirve UNA sola vez en el backend. Si otra pestaña ya lo usó, el backend responde 401,
+ * pero esa pestaña dejó el refresh nuevo en localStorage: en ese caso se reintenta una vez con el nuevo.
+ */
+function pedirParNuevo(refreshToken, puedeReintentar) {
+  return peticion('/auth/refresh', {
     metodo: 'POST',
     cuerpo: { refreshToken },
     autenticado: false,
@@ -85,10 +96,20 @@ export function renovarTokens() {
       guardarTokens(datos)
       return datos
     })
-    .finally(() => {
-      renovacionEnCurso = null
+    .catch((error) => {
+      const actual = obtenerRefreshToken()
+      if (puedeReintentar && error.estado === 401 && actual && actual !== refreshToken) {
+        return pedirParNuevo(actual, false)
+      }
+      throw error
     })
-  return renovacionEnCurso
+}
+
+/** Avisa al backend que invalide el refresh token (no se espera la respuesta: cerrar sesión siempre funciona). */
+export function cerrarSesionServidor() {
+  const refreshToken = obtenerRefreshToken()
+  if (!refreshToken) return Promise.resolve()
+  return peticion('/auth/logout', { metodo: 'POST', cuerpo: { refreshToken }, autenticado: false }).catch(() => {})
 }
 
 async function leerError(respuesta) {
@@ -155,6 +176,7 @@ export const authApi = {
     return datos
   },
   refresh: renovarTokens,
+  logout: cerrarSesionServidor,
   me: () => peticion('/auth/me'),
 }
 

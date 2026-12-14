@@ -1,10 +1,10 @@
 const REGEX_CORREO = /^[a-zA-Z0-9._%+-]+@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/
-const REGEX_RUN = /^[0-9]{6,8}[0-9kK]$/
+const REGEX_RUN = /^[0-9]{7,8}[0-9K]$/
 
 export const MENSAJES = {
   correo: 'Usa un correo @duoc.cl, @profesor.duoc.cl o @gmail.com (máx. 100 caracteres).',
   password: 'La contraseña debe tener entre 4 y 10 caracteres.',
-  run: 'Requerido. Entre 7 y 9 caracteres, sin puntos ni guion.',
+  run: 'RUN inválido. Escríbelo sin puntos ni guion (ej: 190110222) y revisa el dígito verificador.',
 }
 
 export function validarCorreo(correo) {
@@ -31,8 +31,25 @@ export function esMayorDeEdad(fechaNacimiento, hoy = new Date()) {
   return calcularEdad(fechaNacimiento, hoy) >= 18
 }
 
+/** Calcula el dígito verificador de un RUN con el algoritmo módulo 11. */
+export function calcularDigitoRun(cuerpo) {
+  let suma = 0
+  let multiplicador = 2
+  for (let i = cuerpo.length - 1; i >= 0; i--) {
+    suma += Number(cuerpo[i]) * multiplicador
+    multiplicador = multiplicador === 7 ? 2 : multiplicador + 1
+  }
+  const resultado = 11 - (suma % 11)
+  if (resultado === 11) return '0'
+  if (resultado === 10) return 'K'
+  return String(resultado)
+}
+
+/** RUN sin puntos ni guion (7 u 8 números + dígito verificador) y con el dígito verificador correcto. */
 export function validarRun(run) {
-  return REGEX_RUN.test((run ?? '').trim())
+  const valor = (run ?? '').trim().toUpperCase()
+  if (!REGEX_RUN.test(valor)) return false
+  return calcularDigitoRun(valor.slice(0, -1)) === valor.slice(-1)
 }
 
 export function validarTelefono(telefono) {
